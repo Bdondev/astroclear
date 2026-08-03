@@ -6,12 +6,14 @@ interface Props {
   title?: string
   description?: string
   privacyNotice?: boolean
+  preloadImage?: string
 }
 
 const {
   title = "Clear | Websites and workflow systems",
   description = "Clear builds websites and workflow systems that help businesses run better.",
   privacyNotice = true,
+  preloadImage,
 } = Astro.props
 ---
 
@@ -22,6 +24,8 @@ const {
     <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
     <title>{title}</title>
     <meta name="description" content={description} />
+    {preloadImage && <link rel="preconnect" href="https://assets.watermelon.sh" crossorigin="anonymous" />}
+    {preloadImage && <link rel="preload" as="image" href={preloadImage} fetchpriority="high" crossorigin="anonymous" />}
   </head>
     <body>
       <slot />
