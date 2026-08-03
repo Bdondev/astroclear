@@ -1,0 +1,21 @@
+# Clear Agency
+
+> Clear builds websites and systems that help businesses run better.
+
+Clear is a Canada-based digital studio for founders, owners, marketing leads, and operations leads who need a clearer website or less manual work between their tools.
+
+## Services
+
+- [Website design and development](https://astroclear.pages.dev/#services-overview): Websites that explain an offer, support search, and give customers a clear next step.
+- [Automation between tools](https://astroclear.pages.dev/#workflows): Connected workflows for lead capture, follow-up, reporting, content publishing, and delivery.
+- [Search and content systems](https://astroclear.pages.dev/#services-overview): CMS and technical SEO foundations that help teams publish confidently and build useful search traffic over time.
+
+## Main pages
+
+- [Home](https://astroclear.pages.dev/): Clear's services and approach.
+- [Blog](https://astroclear.pages.dev/blog): Notes on websites, SEO, AI automation, and digital systems.
+- [Privacy policy](https://astroclear.pages.dev/privacy): Information about how Clear handles personal information.
+
+## Contact
+
+For project enquiries, contact Clear Agency at [bdondev@gmail.com](mailto:bdondev@gmail.com).
