@@ -28,10 +28,14 @@ const {
       <PrivacyNotice enabled={privacyNotice} />
       <script is:inline>
         const requestedHash = window.location.hash
+        const prefersReducedMotion = window.matchMedia("(prefers-reduced-motion: reduce)").matches
         window.history.scrollRestoration = "manual"
         window.requestAnimationFrame(() => {
           if (requestedHash) {
-            document.querySelector(requestedHash)?.scrollIntoView()
+            document.querySelector(requestedHash)?.scrollIntoView({
+              behavior: prefersReducedMotion ? "auto" : "smooth",
+              block: "start",
+            })
           } else {
             window.scrollTo(0, 0)
           }

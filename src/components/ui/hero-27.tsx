@@ -132,7 +132,7 @@ export default function Hero27({
                 <div className="mt-4 border-t border-neutral-100 pt-4 md:hidden">
                   <a
                     href="#contact"
-                    className="flex h-12 w-full items-center justify-center rounded-full bg-neutral-950 text-base font-medium text-white hover:bg-neutral-800"
+                    className="flex h-12 w-full items-center justify-center rounded-full bg-clear-blue-deep px-5 text-base font-medium text-white transition-colors hover:bg-black"
                   >
                     Book a consultation
                   </a>
