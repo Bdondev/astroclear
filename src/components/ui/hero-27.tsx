@@ -31,7 +31,7 @@ export default function Hero27({
   ];
 
   return (
-    <section id="home" className="relative flex min-h-dvh w-full flex-col overflow-hidden bg-[#88B0D3]">
+    <section id="home" className="relative flex min-h-dvh w-full flex-col overflow-hidden bg-clear-blue">
       {/* Background Image */}
       <div
         className="absolute inset-0 z-0 bg-cover bg-center bg-no-repeat"
@@ -84,11 +84,10 @@ export default function Hero27({
             href="#contact"
             className="hidden h-10 items-center rounded-full bg-white px-6 text-sm font-medium text-neutral-950 transition-all hover:bg-neutral-100 md:flex"
           >
-            Start a project
+            Book a consultation
           </a>
 
           <div className="hidden cursor-pointer items-center gap-1.5 text-sm font-medium text-white transition-opacity hover:opacity-80 md:flex">
-            <span className="text-base leading-none">🇬🇧</span>
             <span>EN</span>
             <HugeiconsIcon icon={ArrowDown01Icon} className="size-4" />
           </div>
@@ -135,7 +134,7 @@ export default function Hero27({
                     href="#contact"
                     className="flex h-12 w-full items-center justify-center rounded-full bg-neutral-950 text-base font-medium text-white hover:bg-neutral-800"
                   >
-                    Start a project
+                    Book a consultation
                   </a>
                 </div>
               </nav>
@@ -145,33 +144,33 @@ export default function Hero27({
       </motion.header>
 
       {/* Main Content */}
-      <div className="relative z-10 mx-auto mt-10 flex w-full max-w-6xl flex-1 flex-col items-center justify-center px-4 pb-32 text-center sm:mt-16 md:mt-0 lg:mb-24">
+      <div className="relative z-10 mx-auto mt-10 flex w-full max-w-6xl flex-1 flex-col items-start justify-center px-6 pb-24 text-left sm:mt-16 md:mt-0 lg:mb-24 lg:px-10">
         <motion.div
           initial={{ opacity: 0, y: 30 }}
           animate={{ opacity: 1, y: 0 }}
           transition={{ duration: 1, ease: [0.16, 1, 0.3, 1], delay: 0.1 }}
-          className="mx-auto flex w-full max-w-4xl flex-col items-center"
+          className="mx-auto flex w-full max-w-4xl flex-col items-start"
         >
           {/* Title */}
-          <h1 className="mb-6 flex w-full flex-col items-center text-white">
-            <span className="text-center text-[44px] font-medium leading-[1.1] tracking-tight sm:text-6xl md:text-7xl lg:text-[84px] lg:whitespace-nowrap">
+          <h1 className="mb-6 flex w-full flex-col items-start text-white">
+            <span className="text-left text-[44px] font-medium leading-[1.1] tracking-tight sm:text-6xl md:text-7xl lg:text-[84px] lg:whitespace-nowrap">
               {titleLine1}
             </span>
-            <span className="mt-1 text-center font-serif text-[46px] italic leading-[1.1] tracking-tight sm:text-6xl md:text-7xl lg:text-[84px] lg:whitespace-nowrap">
+            <span className="mt-1 text-left font-serif text-[46px] italic leading-[1.1] tracking-tight sm:text-6xl md:text-7xl lg:text-[84px] lg:whitespace-nowrap">
               {titleLine2}
             </span>
           </h1>
 
           {/* Subtitle */}
-          <p className="mx-auto mb-10 max-w-[600px] text-base leading-relaxed text-white/90 sm:text-lg md:text-xl">
+          <p className="mx-0 mb-10 max-w-[600px] text-base leading-relaxed text-white/90 sm:text-lg md:text-xl">
             {subtitle}
           </p>
 
           {/* Actions */}
-          <div className="flex flex-col items-center justify-center gap-6 sm:flex-row sm:gap-8">
+          <div className="flex flex-col items-start justify-start gap-6 sm:flex-row sm:gap-8">
             <a
               href="#contact"
-              className="inline-flex h-14 items-center justify-center rounded-full bg-[#1A1A1A] px-8 text-base font-medium text-white transition-all hover:bg-black"
+              className="inline-flex h-14 items-center justify-center rounded-full bg-clear-blue-deep px-8 text-base font-medium text-white transition-all hover:bg-black"
             >
               {primaryActionText}
             </a>
@@ -180,7 +179,7 @@ export default function Hero27({
               href="https://nextjsocmevah.vercel.app"
               target="_blank"
               rel="noreferrer"
-              className="group flex items-center gap-2 text-base font-medium text-neutral-900 transition-opacity hover:opacity-70"
+              className="group inline-flex h-14 items-center gap-2 rounded-full border border-white/75 px-6 text-base font-medium text-white transition-colors hover:bg-white hover:text-clear-blue-deep focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-white focus-visible:ring-offset-2 focus-visible:ring-offset-clear-blue"
             >
               {secondaryActionText}
               <HugeiconsIcon
@@ -192,18 +191,6 @@ export default function Hero27({
         </motion.div>
       </div>
 
-      {/* Bottom Scroll Indicator */}
-      <motion.a
-        initial={{ opacity: 0, y: 10 }}
-        animate={{ opacity: 1, y: 0 }}
-        transition={{ duration: 1, delay: 0.8, ease: "easeOut" }}
-        href="#services-overview"
-        aria-label="Scroll to services"
-        className="absolute bottom-10 left-1/2 flex -translate-x-1/2 flex-col items-center gap-2 text-neutral-900"
-      >
-        <span className="text-sm font-medium tracking-wide">Scroll to Discover</span>
-        <HugeiconsIcon icon={ArrowDown01Icon} className="size-4" />
-      </motion.a>
     </section>
   );
 }

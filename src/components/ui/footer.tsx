@@ -50,27 +50,26 @@ export interface Footer14Props {
 
 const defaultColumns: Footer14Column[] = [
   {
-    title: 'SOLUTIONS',
+    title: 'Services',
     links: [
-      { label: 'Websites', href: '#services-overview' },
-      { label: 'AI automation', href: '#workflows' },
-      { label: 'SEO systems', href: '#services-overview' },
+      { label: 'Websites', href: '/#services-overview' },
+      { label: 'Automation between your tools', href: '/#workflows' },
+      { label: 'Search and content systems', href: '/#services-overview' },
     ],
   },
   {
-    title: 'RESOURCES',
+    title: 'Explore',
     links: [
       { label: 'Our work', href: 'https://nextjsocmevah.vercel.app' },
-      { label: 'Services', href: '#services-overview' },
+      { label: 'Services', href: '/#services-overview' },
       { label: 'Blog', href: '/blog' },
-      { label: 'Contact', href: '#contact' },
+      { label: 'Contact', href: '/#contact' },
     ],
   },
   {
-    title: 'LEGAL',
+    title: 'Legal',
     links: [
-      { label: 'Privacy Policy', href: '#' },
-      { label: 'Terms & Conditions', href: '#' },
+      { label: 'Privacy Policy', href: '/privacy' },
     ],
   },
 ];
@@ -166,8 +165,8 @@ export function Footer14({
   subscribeLabel = 'Subscribe',
   subscribeTagline = 'Practical ideas for better websites and smarter workflows.',
   onSubscribe,
-  statusLabel = 'System status :',
-  statusValue = 'Moderate',
+  statusLabel = 'Availability:',
+  statusValue = 'Taking on select projects',
   copyright = '© 2026 Clear. All rights reserved.',
   heroBrandName = 'Clear',
 }: Footer14Props) {
@@ -179,7 +178,7 @@ export function Footer14({
   }
 
   return (
-    <footer id="footer" className="w-full overflow-hidden rounded-2xl bg-[#4b6a9b] font-sans antialiased">
+    <footer id="footer" className="w-full overflow-hidden rounded-2xl bg-clear-blue-deep font-sans antialiased">
       <motion.div
         variants={staggerContainer}
         initial="hidden"
@@ -187,7 +186,7 @@ export function Footer14({
         viewport={{ once: true, amount: 0.1 }}
         className="px-6 pt-10 pb-0 sm:px-10 lg:px-14 xl:px-20"
       >
-          <div className="mx-auto flex max-w-6xl flex-col gap-8 lg:flex-row lg:gap-12 xl:gap-16">
+          <div className="mx-auto grid max-w-7xl gap-10 lg:grid-cols-[auto_1fr_auto] lg:gap-14 xl:gap-20">
           <motion.div
             variants={riseItem}
             className="flex shrink-0 gap-2.5 items-start justify-start -translate-y-2"
@@ -195,7 +194,7 @@ export function Footer14({
             <span className="flex size-8 shrink-0 items-center justify-center rounded-full border border-blue-200/50 text-xs font-semibold text-blue-100">
               {logoIcon ?? 'C'}
             </span>
-            <span className="text-lg font-normal tracking-wide text-gray-100 uppercase select-none mt-0.5">
+            <span className="mt-0.5 text-lg font-normal tracking-wide text-white select-none">
               {brandName}
             </span>
           </motion.div>
@@ -207,7 +206,7 @@ export function Footer14({
           >
             {columns.map((col) => (
               <motion.div key={col.title} variants={riseItem}>
-                <h3 className="text-lg leading-none font-normal tracking-wide text-balance text-gray-100 uppercase">
+                <h3 className="text-lg leading-none font-semibold tracking-tight text-balance text-white">
                   {col.title}
                 </h3>
                 <motion.ul
@@ -218,7 +217,7 @@ export function Footer14({
                     <motion.li key={link.label} variants={linkItem}>
                       <a
                         href={link.href}
-                        className="text-md leading-none font-light text-blue-100/80 transition-colors duration-200 hover:text-blue-100"
+                        className="text-md leading-relaxed font-light text-blue-100 transition-colors duration-200 hover:text-white"
                       >
                         {link.label}
                       </a>
@@ -249,7 +248,7 @@ export function Footer14({
 
             <div>
               <h3 className="text-md leading-none font-medium text-gray-100">
-                Contact Us
+                Get occasional notes
               </h3>
               <form onSubmit={handleSubmit} className="mt-2">
                 <div className="flex gap-2 overflow-hidden rounded-none">
@@ -260,20 +259,20 @@ export function Footer14({
                     id="footer14-email"
                     name="email"
                     type="email"
-                    placeholder={emailPlaceholder}
-                    className="h-[38px] min-w-0 flex-1 bg-white px-3 text-sm font-normal text-gray-900 placeholder:text-gray-400 focus:outline-none"
+                    placeholder={emailPlaceholder === 'Enter your email' ? 'Your email address' : emailPlaceholder}
+                    className="h-11 min-w-0 flex-1 rounded-md bg-white px-3 text-sm font-normal text-gray-900 placeholder:text-gray-500 focus:outline-none focus:ring-2 focus:ring-white/70"
                   />
 
                   <motion.button
                     type="submit"
                     whileTap={{ scale: 0.96 }}
-                    className="text-md flex h-[38px] shrink-0 cursor-pointer items-center gap-1.5 bg-blue-200 pr-2.5 pl-3 font-medium text-blue-950 outline-1 -outline-offset-1 outline-black/10 transition-[background-color] duration-150 text-shadow-2xs hover:bg-blue-200/95 active:bg-blue-200"
+                    className="text-md flex h-11 shrink-0 cursor-pointer items-center gap-1.5 rounded-md bg-white pr-3 pl-4 font-medium text-clear-blue-deep transition-[background-color] duration-150 hover:bg-blue-50 active:scale-[0.98]"
                   >
                     <span>{subscribeLabel}</span>
                   </motion.button>
                 </div>
 
-                <p className="text-sm mt-2 leading-tight font-normal text-pretty whitespace-pre-line text-blue-100/60">
+                <p className="mt-2 text-sm leading-relaxed font-normal text-pretty whitespace-pre-line text-blue-100">
                   {subscribeTagline}
                 </p>
               </form>
@@ -286,14 +285,14 @@ export function Footer14({
           className="mx-auto mt-4 max-w-6xl border-t border-blue-200/40"
         >
           <div className="flex flex-col gap-3 py-4 text-[13px] sm:flex-row sm:items-center sm:justify-between sm:gap-4">
-            <p className="text-md font-normal text-blue-100/80">
+            <p className="text-md font-normal text-blue-100">
               {statusLabel}
-              <span className="ml-2 font-light text-gray-100">
+              <span className="ml-2 font-light text-white">
                 {statusValue}
               </span>
             </p>
 
-            <p className="text-md font-normal text-blue-100/80">{copyright}</p>
+            <p className="text-md font-normal text-blue-100">{copyright}</p>
           </div>
         </motion.div>
       </motion.div>
@@ -303,12 +302,12 @@ export function Footer14({
         initial="hidden"
         whileInView="visible"
         viewport={{ once: true, amount: 0.2 }}
-        className="relative flex items-end justify-center overflow-hidden bg-[#4b6a9b] px-6 pt-6 sm:pt-8 md:pt-14"
+        className="relative flex items-end justify-center overflow-hidden bg-clear-blue-deep px-6 pt-6 sm:pt-8 md:pt-14"
         style={{ minHeight: 'clamp(140px, 20vw, 260px)' }}
       >
         <p
           aria-hidden="true"
-          className="translate-y-1 text-center font-sans leading-[0.82] font-bold tracking-[-0.02em] text-[#6d8fc0] select-none text-shadow-xs md:translate-y-8"
+          className="translate-y-1 text-center font-sans leading-[0.82] font-bold tracking-[-0.02em] text-blue-200/40 select-none text-shadow-xs md:translate-y-8"
           style={{
             fontSize: 'clamp(3rem, 15vw, 22rem)',
             // marginBottom: 'clamp(-0.5rem, -2vw, -4rem)',

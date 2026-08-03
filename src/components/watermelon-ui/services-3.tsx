@@ -1,64 +1,71 @@
 const services = [
   {
     number: "01",
-    title: "AI automation",
-    description: "Connect the tools your team already uses and remove the repetitive handoffs that slow good work down.",
-    className: "bg-[#1A1A1A] text-white",
+    title: "Automation between your tools",
+    description: "We connect the tools your team already uses, then remove repetitive handoffs from lead capture, follow-up, reporting, and delivery.",
+    className: "bg-clear-blue-deep text-white",
     detailClassName: "text-white/70",
   },
   {
     number: "02",
-    title: "SEO & CMS systems",
-    description: "Create a publishing foundation that is easy to manage, technically sound, and built to compound over time.",
-    className: "bg-muted text-foreground",
-    detailClassName: "text-muted-foreground",
+    title: "Search and content systems",
+    description: "We set up your CMS and technical SEO so your team can publish confidently and build useful search traffic over time.",
+    className: "bg-clear-blue-soft text-clear-blue-ink hover:bg-clear-blue-soft",
+    detailClassName: "text-clear-blue-deep",
   },
 ]
 
 export default function Services3() {
   return (
-    <section id="services-overview" className="w-full bg-background py-20 sm:py-28">
-      <div className="mx-auto max-w-6xl px-6">
-        <div className="mb-12 flex flex-col gap-6 lg:mb-16 lg:flex-row lg:items-end lg:justify-between">
+    <section id="services-overview" className="w-full bg-background py-24 sm:py-32">
+      <div className="mx-auto max-w-7xl px-6 lg:px-10">
+        <div className="mb-14 max-w-3xl sm:mb-20">
           <div className="max-w-2xl">
-            <p className="mb-4 text-sm font-medium text-muted-foreground">What we build</p>
-            <h2 className="text-4xl font-semibold leading-tight tracking-tight sm:text-5xl">
-              Digital systems that do more than look good.
+            <p className="mb-5 text-sm font-medium text-clear-blue-deep">Services</p>
+            <h2 className="text-balance text-4xl font-semibold leading-[1.02] tracking-[-0.04em] sm:text-6xl">
+              Websites and systems that help your business run better.
             </h2>
           </div>
-          <p className="max-w-md text-lg leading-relaxed text-muted-foreground">
-            From the first impression to the work happening behind it, we make your digital presence easier to run and harder to ignore.
+          <p className="mt-6 max-w-xl text-pretty text-lg leading-relaxed text-neutral-700 sm:text-xl">
+            We improve the website customers see and the repetitive work your team manages behind it.
           </p>
         </div>
 
-        <div className="grid gap-4 lg:grid-cols-[1.15fr_0.85fr]">
-          <a href="#contact" className="group flex min-h-[390px] flex-col justify-between rounded-2xl bg-[#88B0D3] p-8 text-neutral-950 transition-transform hover:-translate-y-1 sm:p-10">
+        <div className="grid grid-cols-1 gap-5 lg:grid-cols-12 lg:grid-rows-[minmax(260px,1fr)_minmax(210px,0.82fr)]">
+          <a href="#contact" className="group flex min-h-[390px] flex-col justify-between rounded-2xl bg-clear-blue p-8 text-neutral-950 transition-transform hover:-translate-y-1 sm:p-10 lg:col-span-7 lg:row-span-2 lg:min-h-0">
             <div className="flex items-start justify-between">
-              <span className="text-sm font-medium">Primary capability</span>
+              <span className="text-sm font-medium">Website design and development</span>
               <span className="text-2xl transition-transform group-hover:translate-x-1 group-hover:-translate-y-1">↗</span>
             </div>
             <div>
-              <h3 className="max-w-lg text-4xl font-semibold tracking-tight sm:text-5xl">Websites</h3>
+              <h3 className="max-w-lg text-balance text-4xl font-semibold leading-[1.02] tracking-[-0.04em] sm:text-6xl">Websites that explain your offer</h3>
               <p className="mt-5 max-w-xl text-lg leading-relaxed text-neutral-800">
-                Fast, distinctive websites that clarify your offer, support your SEO, and give your business a digital home worth returning to.
+                We plan, design, and build websites that explain what you offer, support search, and give customers a clear next step.
               </p>
             </div>
           </a>
 
-          <div className="grid gap-4">
-            {services.map((service) => (
-              <a key={service.number} href="#contact" className={`group flex min-h-[185px] flex-col justify-between rounded-2xl p-7 transition-transform hover:-translate-y-1 sm:p-8 ${service.className}`}>
-                <div className="flex items-start justify-between">
-                  <span className={`text-sm font-medium ${service.detailClassName}`}>{service.number}</span>
-                  <span className="text-xl transition-transform group-hover:translate-x-1 group-hover:-translate-y-1">↗</span>
-                </div>
-                <div>
-                  <h3 className="text-2xl font-semibold tracking-tight">{service.title}</h3>
-                  <p className={`mt-2 max-w-md leading-relaxed ${service.detailClassName}`}>{service.description}</p>
-                </div>
-              </a>
-            ))}
-          </div>
+          <a href="#contact" className={`group flex min-h-[240px] flex-col justify-between rounded-2xl p-7 transition-transform hover:-translate-y-1 sm:p-8 lg:col-span-5 lg:min-h-0 ${services[0].className}`}>
+            <div className="flex items-start justify-between">
+              <span className={`text-sm font-medium ${services[0].detailClassName}`}>{services[0].number}</span>
+              <span className="text-xl transition-transform group-hover:translate-x-1 group-hover:-translate-y-1">↗</span>
+            </div>
+            <div>
+              <h3 className="max-w-md text-balance text-2xl font-semibold leading-[1.05] tracking-[-0.03em] sm:text-3xl">{services[0].title}</h3>
+              <p className={`mt-3 max-w-md leading-relaxed ${services[0].detailClassName}`}>{services[0].description}</p>
+            </div>
+          </a>
+
+          <a href="#contact" className={`group flex min-h-[220px] flex-col justify-between rounded-2xl p-7 transition-transform hover:-translate-y-1 sm:p-8 lg:col-span-5 lg:min-h-0 ${services[1].className}`}>
+            <div className="flex items-start justify-between">
+              <span className={`text-sm font-medium ${services[1].detailClassName}`}>{services[1].number}</span>
+              <span className="text-xl transition-transform group-hover:translate-x-1 group-hover:-translate-y-1">↗</span>
+            </div>
+            <div>
+              <h3 className="max-w-md text-balance text-2xl font-semibold leading-[1.05] tracking-[-0.03em] sm:text-3xl">{services[1].title}</h3>
+              <p className={`mt-3 max-w-md leading-relaxed ${services[1].detailClassName}`}>{services[1].description}</p>
+            </div>
+          </a>
         </div>
       </div>
     </section>

@@ -1,0 +1,45 @@
+---
+const { enabled = true } = Astro.props
+---
+
+{enabled && (
+  <aside
+    id="privacy-notice"
+    hidden
+    aria-label="Privacy notice"
+    class="fixed inset-x-4 bottom-4 z-50 mx-auto max-w-2xl rounded-2xl bg-clear-blue-deep p-4 text-white shadow-2xl shadow-clear-blue-deep/20 sm:inset-x-auto sm:bottom-6 sm:right-6 sm:p-5"
+  >
+    <div class="flex flex-col gap-4 sm:flex-row sm:items-center sm:justify-between sm:gap-8">
+      <p class="max-w-xl text-sm leading-6 text-blue-50">
+        We use essential technologies to keep this site working. Read our
+        <a
+          href="/privacy"
+          class="font-semibold text-white underline decoration-blue-200 underline-offset-4 transition-colors hover:decoration-white focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-white focus-visible:ring-offset-2 focus-visible:ring-offset-clear-blue-deep"
+        >privacy policy</a>.
+      </p>
+      <button
+        type="button"
+        data-dismiss-privacy
+        class="inline-flex min-h-11 shrink-0 items-center justify-center rounded-full bg-white px-5 text-sm font-semibold text-clear-blue-deep transition-colors hover:bg-blue-50 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-white focus-visible:ring-offset-2 focus-visible:ring-offset-clear-blue-deep"
+      >
+        Okay
+      </button>
+    </div>
+  </aside>
+)}
+
+{enabled && (
+  <script is:inline>
+    const privacyNotice = document.querySelector('#privacy-notice')
+    const privacyDismissKey = 'clear-privacy-notice-dismissed'
+
+    if (privacyNotice && window.localStorage.getItem(privacyDismissKey) !== 'true') {
+      privacyNotice.removeAttribute('hidden')
+    }
+
+    privacyNotice?.querySelector('[data-dismiss-privacy]')?.addEventListener('click', () => {
+      window.localStorage.setItem(privacyDismissKey, 'true')
+      privacyNotice.setAttribute('hidden', '')
+    })
+  </script>
+)}

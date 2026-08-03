@@ -1,0 +1,115 @@
+---
+import Layout from "@/layouts/main.astro"
+import SiteHeader from "@/components/SiteHeader.astro"
+import { Footer14 } from "@/components/ui/footer"
+---
+
+<Layout
+  title="Privacy policy | Clear Agency"
+  description="Clear Agency's privacy policy and information about how we handle personal information."
+  privacyNotice={false}
+>
+  <SiteHeader />
+  <main class="min-h-screen bg-background text-foreground">
+    <div class="mx-auto max-w-6xl px-6 py-8 sm:px-10 sm:py-12 lg:px-14 lg:py-16">
+      <a
+        href="/"
+        class="inline-flex min-h-11 items-center gap-2 rounded-full border border-border px-4 text-sm font-medium text-muted-foreground transition-colors hover:border-clear-blue-deep hover:text-clear-blue-deep focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-clear-blue-deep focus-visible:ring-offset-2"
+      >
+        <span aria-hidden="true">←</span>
+        Back to Clear
+      </a>
+
+      <div class="mt-16 grid gap-12 lg:grid-cols-[minmax(0,0.7fr)_minmax(0,1.3fr)] lg:gap-20">
+        <header class="lg:sticky lg:top-10 lg:self-start">
+          <p class="text-sm font-semibold uppercase tracking-[0.18em] text-clear-blue-deep">Privacy</p>
+          <h1 class="mt-5 max-w-xl text-5xl font-semibold tracking-[-0.055em] text-balance sm:text-6xl">
+            Privacy policy
+          </h1>
+          <p class="mt-6 max-w-md text-lg leading-8 text-muted-foreground">
+            A straightforward overview of the information Clear Agency may receive when you use this site or contact us.
+          </p>
+          <p class="mt-8 text-sm text-muted-foreground">Last updated: August 3, 2026</p>
+
+          <div class="mt-10 rounded-2xl bg-clear-blue-soft p-5 text-sm leading-6 text-clear-blue-ink">
+            <p class="font-semibold">Draft for review</p>
+            <p class="mt-2">
+              This working template should be checked against Clear Agency’s actual tools, vendors, retention practices, and applicable Canadian privacy laws before publication.
+            </p>
+          </div>
+
+          <nav aria-label="Privacy policy sections" class="mt-10 hidden lg:block">
+            <p class="text-xs font-semibold uppercase tracking-[0.16em] text-muted-foreground">On this page</p>
+            <ol class="mt-4 space-y-2 border-l border-border pl-4 text-sm text-muted-foreground">
+              <li><a class="transition-colors hover:text-clear-blue-deep" href="#who-we-are">Who we are</a></li>
+              <li><a class="transition-colors hover:text-clear-blue-deep" href="#information-we-collect">Information we collect</a></li>
+              <li><a class="transition-colors hover:text-clear-blue-deep" href="#how-we-use-information">How we use information</a></li>
+              <li><a class="transition-colors hover:text-clear-blue-deep" href="#sharing">When we share information</a></li>
+              <li><a class="transition-colors hover:text-clear-blue-deep" href="#retention-security">Retention and security</a></li>
+              <li><a class="transition-colors hover:text-clear-blue-deep" href="#your-choices">Your choices and access requests</a></li>
+              <li><a class="transition-colors hover:text-clear-blue-deep" href="#cookies">Cookies and analytics</a></li>
+              <li><a class="transition-colors hover:text-clear-blue-deep" href="#changes">Changes to this policy</a></li>
+              <li><a class="transition-colors hover:text-clear-blue-deep" href="#contact">Contact</a></li>
+            </ol>
+          </nav>
+        </header>
+
+        <article class="max-w-2xl text-base leading-8 text-muted-foreground">
+          <section id="who-we-are" class="scroll-mt-8">
+            <h2 class="text-2xl font-semibold tracking-tight text-foreground">1. Who we are</h2>
+            <p class="mt-4">Clear Agency is a Canada-based studio that builds websites and workflow systems for growing businesses.</p>
+          </section>
+
+          <section id="information-we-collect" class="mt-12 scroll-mt-8">
+            <h2 class="text-2xl font-semibold tracking-tight text-foreground">2. Information we collect</h2>
+            <p class="mt-4">Depending on how you use the site, we may receive information you choose to provide, such as your name, work email, company, selected service, project details, and newsletter email address.</p>
+            <p class="mt-4">We may also receive basic technical information from hosting and security systems, such as an IP address, browser type, device information, and pages requested. Confirm the exact logs and providers used before publishing this policy.</p>
+          </section>
+
+          <section id="how-we-use-information" class="mt-12 scroll-mt-8">
+            <h2 class="text-2xl font-semibold tracking-tight text-foreground">3. How we use information</h2>
+            <p class="mt-4">We may use information to respond to project enquiries, understand your needs, provide requested services, send updates you have asked for, maintain site security, and improve our services.</p>
+            <p class="mt-4">We do not use contact information for unrelated marketing without an appropriate basis or your consent where required.</p>
+          </section>
+
+          <section id="sharing" class="mt-12 scroll-mt-8">
+            <h2 class="text-2xl font-semibold tracking-tight text-foreground">4. When we share information</h2>
+            <p class="mt-4">We may share information with service providers that help us host the site, manage enquiries, deliver communications, or protect our systems. Those providers should only receive the information needed for their role.</p>
+            <p class="mt-4">We may also disclose information when required by law, to protect our rights, or as part of a business transaction. We do not sell personal information.</p>
+          </section>
+
+          <section id="retention-security" class="mt-12 scroll-mt-8">
+            <h2 class="text-2xl font-semibold tracking-tight text-foreground">5. Retention and security</h2>
+            <p class="mt-4">We aim to keep personal information only as long as reasonably needed for the purpose it was collected, to complete a project, meet legal obligations, resolve disputes, or enforce agreements.</p>
+            <p class="mt-4">We use reasonable safeguards appropriate to the sensitivity of the information. No method of transmission or storage is completely secure, so please avoid sending confidential information through a general enquiry form.</p>
+          </section>
+
+          <section id="your-choices" class="mt-12 scroll-mt-8">
+            <h2 class="text-2xl font-semibold tracking-tight text-foreground">6. Your choices and access requests</h2>
+            <p class="mt-4">You can ask what personal information we hold about you, request corrections, or ask questions about how it is handled. Contact us at <a class="font-medium text-clear-blue-deep underline decoration-clear-blue/60 underline-offset-4 hover:decoration-clear-blue-deep" href="mailto:bdondev@gmail.com">bdondev@gmail.com</a>.</p>
+            <p class="mt-4">We may need to verify your identity before responding. Some requests may be subject to legal exceptions or reasonable administrative requirements.</p>
+          </section>
+
+          <section id="cookies" class="mt-12 scroll-mt-8">
+            <h2 class="text-2xl font-semibold tracking-tight text-foreground">7. Cookies and analytics</h2>
+            <p class="mt-4">The current site does not intentionally use analytics or advertising cookies in the code reviewed for this draft. Update this section if analytics, embedded content, advertising tools, or other tracking technologies are added.</p>
+          </section>
+
+          <section id="changes" class="mt-12 scroll-mt-8">
+            <h2 class="text-2xl font-semibold tracking-tight text-foreground">8. Changes to this policy</h2>
+            <p class="mt-4">We may update this policy when our practices or legal requirements change. The date at the top of this page shows when it was last revised.</p>
+          </section>
+
+          <section id="contact" class="mt-12 scroll-mt-8 border-t border-border pt-12">
+            <h2 class="text-2xl font-semibold tracking-tight text-foreground">9. Contact</h2>
+            <p class="mt-4">Questions about this policy or a privacy request can be sent to <a class="font-medium text-clear-blue-deep underline decoration-clear-blue/60 underline-offset-4 hover:decoration-clear-blue-deep" href="mailto:bdondev@gmail.com">bdondev@gmail.com</a>.</p>
+            <p class="mt-4">Clear Agency<br />Canada</p>
+          </section>
+        </article>
+      </div>
+    </div>
+  </main>
+  <div class="mx-4 mb-4 sm:mx-6 lg:mx-10">
+    <Footer14 client:load />
+  </div>
+</Layout>
