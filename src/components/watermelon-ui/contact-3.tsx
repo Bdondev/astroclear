@@ -1,4 +1,5 @@
 import { useState, type FormEvent } from "react"
+import { motion, useReducedMotion } from "motion/react"
 
 import { Button } from "@/components/ui/button"
 import { Card, CardContent, CardHeader, CardTitle } from "@/components/ui/card"
@@ -9,6 +10,7 @@ import { Textarea } from "@/components/ui/textarea"
 
 export default function Contact3() {
   const [submitted, setSubmitted] = useState(false)
+  const reducedMotion = useReducedMotion()
 
   function handleSubmit(event: FormEvent<HTMLFormElement>) {
     event.preventDefault()
@@ -18,7 +20,12 @@ export default function Contact3() {
   return (
     <section id="contact" className="w-full scroll-mt-8 bg-clear-blue-soft py-24 sm:py-32">
       <div className="mx-auto grid max-w-7xl gap-12 px-6 lg:grid-cols-[0.8fr_1.2fr] lg:gap-20 lg:px-10">
-        <div>
+        <motion.div
+          initial={reducedMotion ? false : { opacity: 0, y: 24, filter: "blur(6px)" }}
+          whileInView={reducedMotion ? undefined : { opacity: 1, y: 0, filter: "blur(0px)" }}
+          viewport={{ once: true, amount: 0.25 }}
+          transition={{ duration: 0.7, ease: [0.16, 1, 0.3, 1] }}
+        >
           <p className="mb-5 text-sm font-medium text-clear-blue-ink">Book a consultation</p>
           <h2 className="max-w-2xl text-balance text-4xl font-semibold leading-[1.02] tracking-[-0.04em] sm:text-6xl">
             Tell us what needs to work better.
@@ -37,9 +44,16 @@ export default function Contact3() {
               <p>A realistic path from idea to launch.</p>
             </CardContent>
           </Card>
-        </div>
+        </motion.div>
 
-        <form onSubmit={handleSubmit} className="space-y-6 rounded-2xl bg-white p-6 shadow-sm sm:p-10">
+        <motion.form
+          onSubmit={handleSubmit}
+          className="space-y-6 rounded-2xl bg-white p-6 shadow-sm sm:p-10"
+          initial={reducedMotion ? false : { opacity: 0, y: 24 }}
+          whileInView={reducedMotion ? undefined : { opacity: 1, y: 0 }}
+          viewport={{ once: true, amount: 0.2 }}
+          transition={{ duration: 0.7, delay: 0.12, ease: [0.16, 1, 0.3, 1] }}
+        >
           <div className="grid gap-5 sm:grid-cols-2">
             <div className="space-y-2">
               <Label htmlFor="contact-name">Name</Label>
@@ -79,8 +93,8 @@ export default function Contact3() {
           <Button type="submit" size="lg" className="h-14 w-full rounded-full bg-clear-blue-deep text-base font-medium text-white hover:bg-black">
             {submitted ? "Inquiry received" : "Book a consultation"}
           </Button>
-          {submitted && <p className="text-center text-sm text-neutral-700" role="status">Thanks. Your inquiry is ready for a reply.</p>}
-        </form>
+          {submitted && <motion.p initial={reducedMotion ? false : { opacity: 0, y: 6 }} animate={{ opacity: 1, y: 0 }} className="text-center text-sm text-neutral-700" role="status">Thanks. Your inquiry is ready for a reply.</motion.p>}
+        </motion.form>
       </div>
     </section>
   )

@@ -1,12 +1,21 @@
+import { motion, useReducedMotion } from "motion/react"
 import { Accordion, AccordionContent, AccordionItem, AccordionTrigger } from "@/components/ui/accordion"
 import { Button } from "@/components/ui/button"
 import { Card, CardContent } from "@/components/ui/card"
 
 export default function Feature2() {
+  const reducedMotion = useReducedMotion()
+
   return (
     <section id="workflows" className="w-full scroll-mt-8 bg-background py-24 sm:py-32">
       <div className="mx-auto grid max-w-7xl items-start gap-12 px-6 lg:grid-cols-[0.85fr_1.15fr] lg:gap-20 lg:px-10">
-        <div className="space-y-6">
+        <motion.div
+          className="space-y-6"
+          initial={reducedMotion ? false : { opacity: 0, y: 24, filter: "blur(6px)" }}
+          whileInView={reducedMotion ? undefined : { opacity: 1, y: 0, filter: "blur(0px)" }}
+          viewport={{ once: true, amount: 0.25 }}
+          transition={{ duration: 0.7, ease: [0.16, 1, 0.3, 1] }}
+        >
           <div className="inline-flex w-fit rounded-md bg-clear-blue-soft px-3 py-1 text-sm font-medium text-clear-blue-ink">
             Workflow automation
           </div>
@@ -38,24 +47,46 @@ export default function Feature2() {
               Book a consultation
             </Button>
           </div>
-        </div>
+        </motion.div>
 
-        <div className="relative min-h-[420px] rounded-xl bg-clear-blue-soft p-8 sm:p-12">
-          <Card className="absolute left-4 top-8 w-[min(290px,78%)] border-none shadow-md sm:left-12">
+        <motion.div
+          className="relative min-h-[420px] rounded-xl bg-clear-blue-soft p-8 sm:p-12"
+          initial={reducedMotion ? false : { opacity: 0, x: 24 }}
+          whileInView={reducedMotion ? undefined : { opacity: 1, x: 0 }}
+          viewport={{ once: true, amount: 0.25 }}
+          transition={{ duration: 0.75, delay: 0.12, ease: [0.16, 1, 0.3, 1] }}
+        >
+          <motion.div
+            initial={reducedMotion ? false : { opacity: 0, y: -14 }}
+            whileInView={reducedMotion ? undefined : { opacity: 1, y: 0 }}
+            viewport={{ once: true }}
+            transition={{ duration: 0.5, delay: 0.28, ease: [0.16, 1, 0.3, 1] }}
+            className="absolute left-4 top-8 w-[min(290px,78%)] sm:left-12"
+          >
+          <Card className="border-none shadow-md">
             <CardContent className="space-y-3 p-4">
               <p className="text-xs font-medium text-clear-blue-ink">Lead routing</p>
               <p className="text-2xl font-semibold tracking-tight text-foreground">New inquiries reach the right person.</p>
               <span className="inline-flex w-fit rounded-md bg-clear-blue-soft px-2 py-1 text-xs font-medium text-clear-blue-ink">Configured around your process</span>
             </CardContent>
           </Card>
-          <Card className="absolute bottom-8 right-4 z-10 w-[min(290px,78%)] border-none shadow-lg sm:right-12">
+          </motion.div>
+          <motion.div
+            initial={reducedMotion ? false : { opacity: 0, y: 14 }}
+            whileInView={reducedMotion ? undefined : { opacity: 1, y: 0 }}
+            viewport={{ once: true }}
+            transition={{ duration: 0.5, delay: 0.38, ease: [0.16, 1, 0.3, 1] }}
+            className="absolute bottom-8 right-4 z-10 w-[min(290px,78%)] sm:right-12"
+          >
+          <Card className="border-none shadow-lg">
             <CardContent className="space-y-3 p-4">
               <p className="text-xs font-medium text-clear-blue-ink">Workflow activity</p>
               <p className="text-sm text-foreground"><span className="font-semibold">Capture</span>, qualify, and follow up in one connected flow.</p>
               <p className="text-xs text-neutral-700">Built around the tools your team already uses.</p>
             </CardContent>
           </Card>
-        </div>
+          </motion.div>
+        </motion.div>
       </div>
     </section>
   )

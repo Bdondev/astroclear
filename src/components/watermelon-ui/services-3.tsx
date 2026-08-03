@@ -1,3 +1,5 @@
+import { motion, useReducedMotion } from "motion/react"
+
 const services = [
   {
     number: "01",
@@ -16,10 +18,25 @@ const services = [
 ]
 
 export default function Services3() {
+  const reducedMotion = useReducedMotion()
+
   return (
-    <section id="services-overview" className="w-full bg-background py-24 sm:py-32">
+    <motion.section
+      id="services-overview"
+      className="w-full bg-background py-24 sm:py-32"
+      initial={reducedMotion ? false : { opacity: 0 }}
+      whileInView={reducedMotion ? undefined : { opacity: 1 }}
+      viewport={{ once: true, amount: 0.15 }}
+      transition={{ duration: 0.6, ease: [0.16, 1, 0.3, 1] }}
+    >
       <div className="mx-auto max-w-7xl px-6 lg:px-10">
-        <div className="mb-14 max-w-3xl sm:mb-20">
+        <motion.div
+          className="mb-14 max-w-3xl sm:mb-20"
+          initial={reducedMotion ? false : { opacity: 0, y: 22, filter: "blur(6px)" }}
+          whileInView={reducedMotion ? undefined : { opacity: 1, y: 0, filter: "blur(0px)" }}
+          viewport={{ once: true, amount: 0.4 }}
+          transition={{ duration: 0.7, ease: [0.16, 1, 0.3, 1] }}
+        >
           <div className="max-w-2xl">
             <p className="mb-5 text-sm font-medium text-clear-blue-deep">Services</p>
             <h2 className="text-balance text-4xl font-semibold leading-[1.02] tracking-[-0.04em] sm:text-6xl">
@@ -29,10 +46,17 @@ export default function Services3() {
           <p className="mt-6 max-w-xl text-pretty text-lg leading-relaxed text-neutral-700 sm:text-xl">
             We improve the website customers see and the repetitive work your team manages behind it.
           </p>
-        </div>
+        </motion.div>
 
         <div className="grid grid-cols-1 gap-5 lg:grid-cols-12 lg:grid-rows-[minmax(260px,1fr)_minmax(210px,0.82fr)]">
-          <a href="#contact" className="group flex min-h-[390px] flex-col justify-between rounded-2xl bg-clear-blue p-8 text-neutral-950 transition-transform hover:-translate-y-1 sm:p-10 lg:col-span-7 lg:row-span-2 lg:min-h-0">
+          <motion.a
+            href="#contact"
+            className="group flex min-h-[390px] flex-col justify-between rounded-2xl bg-clear-blue p-8 text-neutral-950 transition-transform hover:-translate-y-1 sm:p-10 lg:col-span-7 lg:row-span-2 lg:min-h-0"
+            initial={reducedMotion ? false : { opacity: 0, y: 24 }}
+            whileInView={reducedMotion ? undefined : { opacity: 1, y: 0 }}
+            viewport={{ once: true, amount: 0.25 }}
+            transition={{ duration: 0.65, delay: 0.08, ease: [0.16, 1, 0.3, 1] }}
+          >
             <div className="flex items-start justify-between">
               <span className="text-sm font-medium">Website design and development</span>
               <span className="text-2xl transition-transform group-hover:translate-x-1 group-hover:-translate-y-1">↗</span>
@@ -43,9 +67,16 @@ export default function Services3() {
                 We plan, design, and build websites that explain what you offer, support search, and give customers a clear next step.
               </p>
             </div>
-          </a>
+          </motion.a>
 
-          <a href="#contact" className={`group flex min-h-[240px] flex-col justify-between rounded-2xl p-7 transition-transform hover:-translate-y-1 sm:p-8 lg:col-span-5 lg:min-h-0 ${services[0].className}`}>
+          <motion.a
+            href="#contact"
+            className={`group flex min-h-[240px] flex-col justify-between rounded-2xl p-7 transition-transform hover:-translate-y-1 sm:p-8 lg:col-span-5 lg:min-h-0 ${services[0].className}`}
+            initial={reducedMotion ? false : { opacity: 0, y: 24 }}
+            whileInView={reducedMotion ? undefined : { opacity: 1, y: 0 }}
+            viewport={{ once: true, amount: 0.25 }}
+            transition={{ duration: 0.65, delay: 0.16, ease: [0.16, 1, 0.3, 1] }}
+          >
             <div className="flex items-start justify-between">
               <span className={`text-sm font-medium ${services[0].detailClassName}`}>{services[0].number}</span>
               <span className="text-xl transition-transform group-hover:translate-x-1 group-hover:-translate-y-1">↗</span>
@@ -54,9 +85,16 @@ export default function Services3() {
               <h3 className="max-w-md text-balance text-2xl font-semibold leading-[1.05] tracking-[-0.03em] sm:text-3xl">{services[0].title}</h3>
               <p className={`mt-3 max-w-md leading-relaxed ${services[0].detailClassName}`}>{services[0].description}</p>
             </div>
-          </a>
+          </motion.a>
 
-          <a href="#contact" className={`group flex min-h-[220px] flex-col justify-between rounded-2xl p-7 transition-transform hover:-translate-y-1 sm:p-8 lg:col-span-5 lg:min-h-0 ${services[1].className}`}>
+          <motion.a
+            href="#contact"
+            className={`group flex min-h-[220px] flex-col justify-between rounded-2xl p-7 transition-transform hover:-translate-y-1 sm:p-8 lg:col-span-5 lg:min-h-0 ${services[1].className}`}
+            initial={reducedMotion ? false : { opacity: 0, y: 24 }}
+            whileInView={reducedMotion ? undefined : { opacity: 1, y: 0 }}
+            viewport={{ once: true, amount: 0.25 }}
+            transition={{ duration: 0.65, delay: 0.24, ease: [0.16, 1, 0.3, 1] }}
+          >
             <div className="flex items-start justify-between">
               <span className={`text-sm font-medium ${services[1].detailClassName}`}>{services[1].number}</span>
               <span className="text-xl transition-transform group-hover:translate-x-1 group-hover:-translate-y-1">↗</span>
@@ -65,9 +103,9 @@ export default function Services3() {
               <h3 className="max-w-md text-balance text-2xl font-semibold leading-[1.05] tracking-[-0.03em] sm:text-3xl">{services[1].title}</h3>
               <p className={`mt-3 max-w-md leading-relaxed ${services[1].detailClassName}`}>{services[1].description}</p>
             </div>
-          </a>
+          </motion.a>
         </div>
       </div>
-    </section>
+    </motion.section>
   )
 }
