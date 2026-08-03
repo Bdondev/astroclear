@@ -93,7 +93,11 @@ export default function Hero27({
           </div>
 
           {/* Mobile Menu Toggle */}
-          <button 
+          <button
+            type="button"
+            aria-label={isMobileMenuOpen ? "Close navigation" : "Open navigation"}
+            aria-expanded={isMobileMenuOpen}
+            aria-controls="hero-mobile-navigation"
             onClick={() => setIsMobileMenuOpen(!isMobileMenuOpen)}
             className="flex size-10 items-center justify-center rounded-full text-white transition-colors hover:bg-white/10 lg:hidden"
           >
@@ -104,6 +108,7 @@ export default function Hero27({
         {/* Mobile Navigation Dropdown */}
         {isMobileMenuOpen && (
           <motion.div
+            id="hero-mobile-navigation"
             initial={{ opacity: 0, y: -10 }}
             animate={{ opacity: 1, y: 0 }}
             className="absolute left-0 top-full mt-2 w-full px-4 lg:hidden"
