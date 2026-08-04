@@ -25,7 +25,7 @@ export default function Feature2() {
           <p className="max-w-lg text-pretty text-lg leading-relaxed text-neutral-700">
             We connect your website, content, and business tools so your team spends less time maintaining systems and more time serving customers.
           </p>
-          <Accordion type="single" collapsible className="max-w-xl space-y-2">
+          <Accordion className="max-w-xl space-y-2">
             <AccordionItem value="item-1" className="rounded-lg border-none bg-muted/60 px-4">
               <AccordionTrigger>Which tasks can you automate?</AccordionTrigger>
               <AccordionContent className="text-neutral-700">
@@ -51,7 +51,7 @@ export default function Feature2() {
 
         <motion.div
           className="relative min-h-0 rounded-xl bg-clear-blue-soft p-5 sm:min-h-[420px] sm:p-12"
-          initial={reducedMotion ? false : { opacity: 1, x: 24 }}
+          initial={reducedMotion ? false : { opacity: 1, x: 0 }}
           whileInView={reducedMotion ? undefined : { opacity: 1, x: 0 }}
           viewport={{ once: true, amount: 0.25 }}
           transition={{ duration: 0.75, delay: 0.12, ease: [0.16, 1, 0.3, 1] }}
