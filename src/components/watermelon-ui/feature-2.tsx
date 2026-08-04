@@ -11,8 +11,8 @@ export default function Feature2() {
       <div className="mx-auto grid max-w-7xl items-start gap-12 px-6 lg:grid-cols-[0.85fr_1.15fr] lg:gap-20 lg:px-10">
         <motion.div
           className="space-y-6"
-          initial={reducedMotion ? false : { opacity: 0, y: 24, filter: "blur(6px)" }}
-          whileInView={reducedMotion ? undefined : { opacity: 1, y: 0, filter: "blur(0px)" }}
+          initial={reducedMotion ? false : { opacity: 1, y: 24 }}
+          whileInView={reducedMotion ? undefined : { opacity: 1, y: 0 }}
           viewport={{ once: true, amount: 0.25 }}
           transition={{ duration: 0.7, ease: [0.16, 1, 0.3, 1] }}
         >
@@ -51,13 +51,13 @@ export default function Feature2() {
 
         <motion.div
           className="relative min-h-[420px] rounded-xl bg-clear-blue-soft p-8 sm:p-12"
-          initial={reducedMotion ? false : { opacity: 0, x: 24 }}
+          initial={reducedMotion ? false : { opacity: 1, x: 24 }}
           whileInView={reducedMotion ? undefined : { opacity: 1, x: 0 }}
           viewport={{ once: true, amount: 0.25 }}
           transition={{ duration: 0.75, delay: 0.12, ease: [0.16, 1, 0.3, 1] }}
         >
           <motion.div
-            initial={reducedMotion ? false : { opacity: 0, y: -14 }}
+            initial={reducedMotion ? false : { opacity: 1, y: -14 }}
             whileInView={reducedMotion ? undefined : { opacity: 1, y: 0 }}
             viewport={{ once: true }}
             transition={{ duration: 0.5, delay: 0.28, ease: [0.16, 1, 0.3, 1] }}
@@ -72,7 +72,7 @@ export default function Feature2() {
           </Card>
           </motion.div>
           <motion.div
-            initial={reducedMotion ? false : { opacity: 0, y: 14 }}
+            initial={reducedMotion ? false : { opacity: 1, y: 14 }}
             whileInView={reducedMotion ? undefined : { opacity: 1, y: 0 }}
             viewport={{ once: true }}
             transition={{ duration: 0.5, delay: 0.38, ease: [0.16, 1, 0.3, 1] }}

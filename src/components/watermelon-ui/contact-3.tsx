@@ -21,8 +21,8 @@ export default function Contact3() {
     <section id="contact" className="w-full scroll-mt-8 bg-clear-blue-soft py-24 sm:py-32">
       <div className="mx-auto grid max-w-7xl gap-12 px-6 lg:grid-cols-[0.8fr_1.2fr] lg:gap-20 lg:px-10">
         <motion.div
-          initial={reducedMotion ? false : { opacity: 0, y: 24, filter: "blur(6px)" }}
-          whileInView={reducedMotion ? undefined : { opacity: 1, y: 0, filter: "blur(0px)" }}
+          initial={reducedMotion ? false : { opacity: 1, y: 24 }}
+          whileInView={reducedMotion ? undefined : { opacity: 1, y: 0 }}
           viewport={{ once: true, amount: 0.25 }}
           transition={{ duration: 0.7, ease: [0.16, 1, 0.3, 1] }}
         >
@@ -49,7 +49,7 @@ export default function Contact3() {
         <motion.form
           onSubmit={handleSubmit}
           className="space-y-6 rounded-2xl bg-white p-6 shadow-sm sm:p-10"
-          initial={reducedMotion ? false : { opacity: 0, y: 24 }}
+          initial={reducedMotion ? false : { opacity: 1, y: 24 }}
           whileInView={reducedMotion ? undefined : { opacity: 1, y: 0 }}
           viewport={{ once: true, amount: 0.2 }}
           transition={{ duration: 0.7, delay: 0.12, ease: [0.16, 1, 0.3, 1] }}
