@@ -45,7 +45,6 @@ export default function Hero27({
         transition={{ duration: 0.8, ease: "easeOut" }}
         className="relative z-50 flex w-full items-center justify-between px-6 py-6 md:px-10 lg:px-12"
       >
-        {/* Logo */}
         <div className="flex items-center gap-2 text-white">
           <svg width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round">
             <path d="M12 2v20M2 12h20M4.93 4.93l14.14 14.14M4.93 19.07L19.07 4.93" />
@@ -53,94 +52,47 @@ export default function Hero27({
           <span className="text-xl font-medium tracking-tight sm:text-2xl">Clear</span>
         </div>
 
-        {/* Desktop Navigation */}
         <nav className="hidden items-center gap-1 lg:flex lg:gap-2">
           {navItems.map((item) => (
-            <a
-              key={item.label}
-              href={item.href}
-              target={item.external ? "_blank" : undefined}
-              rel={item.external ? "noreferrer" : undefined}
-              onClick={() => setActiveTab(item.label)}
-              className={`relative rounded-full px-5 py-2.5 text-sm font-medium transition-colors ${
-                activeTab === item.label ? "text-neutral-950" : "text-white hover:text-white/80"
-              }`}
-            >
-              {activeTab === item.label && (
-                <motion.div
-                  layoutId="activeTabIndicatorHero27"
-                  className="absolute inset-0 -z-10 rounded-full bg-white shadow-sm"
-                  transition={{ type: "spring", stiffness: 400, damping: 30 }}
-                />
-              )}
+            <a key={item.label} href={item.href} target={item.external ? "_blank" : undefined} rel={item.external ? "noreferrer" : undefined} onClick={() => setActiveTab(item.label)} className={`relative rounded-full px-5 py-2.5 text-sm font-medium transition-colors ${activeTab === item.label ? "text-neutral-950" : "text-white hover:text-white/80"}`}>
+              {activeTab === item.label && <motion.div layoutId="activeTabIndicatorHero27" className="absolute inset-0 -z-10 rounded-full bg-white shadow-sm" transition={{ type: "spring", stiffness: 400, damping: 30 }} />}
               {item.label}
             </a>
           ))}
         </nav>
 
-        {/* Right Actions */}
         <div className="flex items-center gap-4">
-          <a
-            href="#contact"
-            className="hidden h-10 items-center rounded-full bg-white px-6 text-sm font-medium text-neutral-950 transition-all hover:bg-neutral-100 md:flex"
-          >
-            Book a consultation
-          </a>
-
-          <div className="hidden cursor-pointer items-center gap-1.5 text-sm font-medium text-white transition-opacity hover:opacity-80 md:flex">
-            <span>EN</span>
-            <HugeiconsIcon icon={ArrowDown01Icon} className="size-4" />
-          </div>
-
-          {/* Mobile Menu Toggle */}
-          <button
-            type="button"
-            aria-label={isMobileMenuOpen ? "Close navigation" : "Open navigation"}
-            aria-expanded={isMobileMenuOpen}
-            aria-controls="hero-mobile-navigation"
-            onClick={() => setIsMobileMenuOpen(!isMobileMenuOpen)}
-            className="flex size-10 items-center justify-center rounded-full text-white transition-colors hover:bg-white/10 lg:hidden"
-          >
+          <a href="#contact" className="hidden h-10 items-center rounded-full bg-white px-6 text-sm font-medium text-neutral-950 transition-all hover:bg-neutral-100 md:flex">Book a consultation</a>
+          <details className="relative hidden text-sm font-medium text-white md:block">
+            <summary className="flex min-h-10 cursor-pointer list-none items-center gap-1.5 rounded-full px-3 transition-colors hover:bg-white/10 [&::-webkit-details-marker]:hidden">
+              <span>EN</span>
+              <HugeiconsIcon icon={ArrowDown01Icon} className="size-4" />
+              <span className="sr-only">Choose language</span>
+            </summary>
+            <div className="absolute right-0 top-12 z-50 w-40 rounded-xl bg-white p-2 text-neutral-900 shadow-xl">
+              <a href="/" aria-current="page" className="block rounded-lg bg-neutral-100 px-3 py-2 text-sm font-medium">English</a>
+              <span className="mt-1 flex items-center justify-between rounded-lg px-3 py-2 text-sm text-neutral-400">
+                Français
+                <span className="text-[10px] uppercase tracking-wide">Soon</span>
+              </span>
+            </div>
+          </details>
+          <button type="button" aria-label={isMobileMenuOpen ? "Close navigation" : "Open navigation"} aria-expanded={isMobileMenuOpen} aria-controls="hero-mobile-navigation" onClick={() => setIsMobileMenuOpen(!isMobileMenuOpen)} className="flex size-10 items-center justify-center rounded-full text-white transition-colors hover:bg-white/10 lg:hidden">
             <HugeiconsIcon icon={isMobileMenuOpen ? Cancel01Icon : Menu01Icon} className="size-6" />
           </button>
         </div>
 
-        {/* Mobile Navigation Dropdown */}
         {isMobileMenuOpen && (
-          <motion.div
-            id="hero-mobile-navigation"
-            initial={{ opacity: 0, y: -10 }}
-            animate={{ opacity: 1, y: 0 }}
-            className="absolute left-0 top-full mt-2 w-full px-4 lg:hidden"
-          >
+          <motion.div id="hero-mobile-navigation" initial={{ opacity: 0, y: -10 }} animate={{ opacity: 1, y: 0 }} className="absolute left-0 top-full mt-2 w-full px-4 lg:hidden">
             <div className="overflow-hidden rounded-2xl bg-white/95 shadow-xl backdrop-blur-md">
               <nav className="flex flex-col p-4">
                 {navItems.map((item) => (
-                  <a
-                    key={item.label}
-                    href={item.href}
-                    target={item.external ? "_blank" : undefined}
-                    rel={item.external ? "noreferrer" : undefined}
-                    onClick={() => {
-                      setActiveTab(item.label);
-                      setIsMobileMenuOpen(false);
-                    }}
-                    className={`rounded-xl px-4 py-3 text-left text-base font-medium transition-colors ${
-                      activeTab === item.label
-                        ? "bg-neutral-100 text-neutral-950"
-                        : "text-neutral-700 hover:bg-neutral-50 hover:text-neutral-900"
-                    }`}
-                  >
+                  <a key={item.label} href={item.href} target={item.external ? "_blank" : undefined} rel={item.external ? "noreferrer" : undefined} onClick={() => { setActiveTab(item.label); setIsMobileMenuOpen(false); }} className={`rounded-xl px-4 py-3 text-left text-base font-medium transition-colors ${activeTab === item.label ? "bg-neutral-100 text-neutral-950" : "text-neutral-700 hover:bg-neutral-50 hover:text-neutral-900"}`}>
                     {item.label}
                   </a>
                 ))}
                 <div className="mt-4 border-t border-neutral-100 pt-4 md:hidden">
-                  <a
-                    href="#contact"
-                    className="flex h-12 w-full items-center justify-center rounded-full bg-clear-blue-deep px-5 text-base font-medium text-white transition-colors hover:bg-black"
-                  >
-                    Book a consultation
-                  </a>
+                  <a href="#contact" className="flex h-12 w-full items-center justify-center rounded-full bg-clear-blue-deep px-5 text-base font-medium text-white transition-colors hover:bg-black">Book a consultation</a>
                 </div>
               </nav>
             </div>

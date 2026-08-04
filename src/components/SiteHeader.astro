@@ -20,6 +20,20 @@
       <a href="/#contact" class="hidden min-h-11 items-center rounded-full bg-clear-blue-deep px-5 text-sm font-medium text-white transition-colors hover:bg-clear-blue-ink focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-clear-blue-deep focus-visible:ring-offset-2 md:inline-flex">
         Book a consultation
       </a>
+      <details class="relative hidden text-sm font-medium text-foreground md:block">
+        <summary class="flex min-h-11 cursor-pointer list-none items-center gap-1.5 rounded-full px-3 transition-colors hover:bg-muted [&::-webkit-details-marker]:hidden">
+          <span>EN</span>
+          <span class="sr-only">Choose language</span>
+          <span aria-hidden="true">⌄</span>
+        </summary>
+        <div class="absolute right-0 top-12 z-50 w-40 rounded-xl border border-border bg-background p-2 text-foreground shadow-xl">
+          <a href="/" aria-current="page" class="block rounded-lg bg-muted px-3 py-2 text-sm font-medium">English</a>
+          <span class="mt-1 flex items-center justify-between rounded-lg px-3 py-2 text-sm text-muted-foreground">
+            Français
+            <span class="text-[10px] uppercase tracking-wide">Soon</span>
+          </span>
+        </div>
+      </details>
       <details class="relative lg:hidden">
         <summary class="flex size-11 cursor-pointer list-none items-center justify-center rounded-full border border-border text-foreground transition-colors hover:bg-muted [&::-webkit-details-marker]:hidden">
           <span class="sr-only">Open navigation</span>
