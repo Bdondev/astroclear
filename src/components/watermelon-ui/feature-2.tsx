@@ -50,7 +50,7 @@ export default function Feature2() {
         </motion.div>
 
         <motion.div
-          className="relative min-h-[420px] rounded-xl bg-clear-blue-soft p-8 sm:p-12"
+          className="relative min-h-0 rounded-xl bg-clear-blue-soft p-5 sm:min-h-[420px] sm:p-12"
           initial={reducedMotion ? false : { opacity: 1, x: 24 }}
           whileInView={reducedMotion ? undefined : { opacity: 1, x: 0 }}
           viewport={{ once: true, amount: 0.25 }}
@@ -61,7 +61,7 @@ export default function Feature2() {
             whileInView={reducedMotion ? undefined : { opacity: 1, y: 0 }}
             viewport={{ once: true }}
             transition={{ duration: 0.5, delay: 0.28, ease: [0.16, 1, 0.3, 1] }}
-            className="absolute left-4 top-8 w-[min(290px,78%)] sm:left-12"
+            className="relative w-full sm:absolute sm:left-12 sm:top-8 sm:w-[min(290px,78%)]"
           >
           <Card className="border-none shadow-md">
             <CardContent className="space-y-3 p-4">
@@ -76,7 +76,7 @@ export default function Feature2() {
             whileInView={reducedMotion ? undefined : { opacity: 1, y: 0 }}
             viewport={{ once: true }}
             transition={{ duration: 0.5, delay: 0.38, ease: [0.16, 1, 0.3, 1] }}
-            className="absolute bottom-8 right-4 z-10 w-[min(290px,78%)] sm:right-12"
+            className="relative z-10 mt-5 w-full sm:absolute sm:bottom-8 sm:right-12 sm:mt-0 sm:w-[min(290px,78%)]"
           >
           <Card className="border-none shadow-lg">
             <CardContent className="space-y-3 p-4">
