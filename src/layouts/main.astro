@@ -1,12 +1,14 @@
 ---
 import "@/styles/global.css"
 import PrivacyNotice from "@/components/PrivacyNotice.astro"
+import SiteHeader from "@/components/SiteHeader.astro"
 
 interface Props {
   title?: string
   description?: string
   privacyNotice?: boolean
   preloadImage?: string
+  showHeader?: boolean
 }
 
 const {
@@ -14,6 +16,7 @@ const {
   description = "Clear builds websites and workflow systems that help businesses run better.",
   privacyNotice = true,
   preloadImage,
+  showHeader = true,
 } = Astro.props
 ---
 
@@ -28,6 +31,7 @@ const {
     {preloadImage && <link rel="preload" as="image" href={preloadImage} fetchpriority="high" crossorigin="anonymous" />}
   </head>
     <body>
+      {showHeader && <SiteHeader />}
       <slot />
       <PrivacyNotice enabled={privacyNotice} />
       <script is:inline>

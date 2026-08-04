@@ -1,6 +1,5 @@
 ---
 import Layout from "@/layouts/main.astro"
-import SiteHeader from "@/components/SiteHeader.astro"
 import { Footer14 } from "@/components/ui/footer"
 ---
 
@@ -9,7 +8,6 @@ import { Footer14 } from "@/components/ui/footer"
   description="Clear Agency's privacy policy and information about how we handle personal information."
   privacyNotice={false}
 >
-  <SiteHeader />
   <main class="min-h-screen bg-background text-foreground">
     <div class="mx-auto max-w-6xl px-6 py-8 sm:px-10 sm:py-12 lg:px-14 lg:py-16">
       <a
@@ -109,7 +107,5 @@ import { Footer14 } from "@/components/ui/footer"
       </div>
     </div>
   </main>
-  <div class="mx-4 mb-4 sm:mx-6 lg:mx-10">
-    <Footer14 client:load />
-  </div>
+  <Footer14 client:visible />
 </Layout>

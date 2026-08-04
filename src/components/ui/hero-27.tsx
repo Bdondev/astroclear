@@ -1,4 +1,4 @@
-import { useState } from "react";
+import { useEffect, useState } from "react";
 import { motion } from "motion/react";
 import { HugeiconsIcon } from "@hugeicons/react";
 import { ArrowRight01Icon, ArrowDown01Icon, Menu01Icon, Cancel01Icon } from "@hugeicons/core-free-icons";
@@ -22,6 +22,7 @@ export default function Hero27({
 }: Hero27Props) {
   const [activeTab, setActiveTab] = useState("Home");
   const [isMobileMenuOpen, setIsMobileMenuOpen] = useState(false);
+  const [isScrolled, setIsScrolled] = useState(false);
   const navItems = [
     { label: "Home", href: "#home" },
     { label: "Services", href: "#services-overview" },
@@ -29,6 +30,25 @@ export default function Hero27({
     { label: "Blog", href: "/blog" },
     { label: "Contact", href: "#contact" },
   ];
+
+  useEffect(() => {
+    const updateHeaderState = () => {
+      const servicesSection = document.getElementById("services-overview");
+
+      if (!servicesSection) return;
+
+      setIsScrolled(window.scrollY >= servicesSection.offsetTop - window.innerHeight * 0.1);
+    };
+
+    updateHeaderState();
+    window.addEventListener("scroll", updateHeaderState, { passive: true });
+    window.addEventListener("resize", updateHeaderState);
+
+    return () => {
+      window.removeEventListener("scroll", updateHeaderState);
+      window.removeEventListener("resize", updateHeaderState);
+    };
+  }, []);
 
   return (
     <section id="home" className="relative flex min-h-dvh w-full flex-col overflow-hidden bg-clear-blue">
@@ -43,9 +63,9 @@ export default function Hero27({
         initial={{ opacity: 0, y: -20 }}
         animate={{ opacity: 1, y: 0 }}
         transition={{ duration: 0.8, ease: "easeOut" }}
-        className="relative z-50 flex w-full items-center justify-between px-6 py-6 md:px-10 lg:px-12"
+        className={`fixed inset-x-0 top-0 z-50 flex w-full items-center justify-between border-b px-6 py-5 transition-colors duration-300 md:px-10 lg:px-12 ${isScrolled ? "border-border/70 bg-background/85 text-foreground shadow-sm backdrop-blur-md" : "border-transparent bg-transparent text-white"}`}
       >
-        <div className="flex items-center gap-2 text-white">
+        <div className="flex items-center gap-2">
           <svg width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round">
             <path d="M12 2v20M2 12h20M4.93 4.93l14.14 14.14M4.93 19.07L19.07 4.93" />
           </svg>
@@ -54,17 +74,17 @@ export default function Hero27({
 
         <nav className="hidden items-center gap-1 lg:flex lg:gap-2">
           {navItems.map((item) => (
-            <a key={item.label} href={item.href} target={item.external ? "_blank" : undefined} rel={item.external ? "noreferrer" : undefined} onClick={() => setActiveTab(item.label)} className={`relative rounded-full px-5 py-2.5 text-sm font-medium transition-colors ${activeTab === item.label ? "text-neutral-950" : "text-white hover:text-white/80"}`}>
-              {activeTab === item.label && <motion.div layoutId="activeTabIndicatorHero27" className="absolute inset-0 -z-10 rounded-full bg-white shadow-sm" transition={{ type: "spring", stiffness: 400, damping: 30 }} />}
+            <a key={item.label} href={item.href} target={item.external ? "_blank" : undefined} rel={item.external ? "noreferrer" : undefined} onClick={() => setActiveTab(item.label)} className={`relative rounded-full px-5 py-2.5 text-sm font-medium transition-colors ${activeTab === item.label ? "text-neutral-950" : isScrolled ? "text-muted-foreground hover:text-foreground" : "text-white hover:text-white/80"}`}>
+              {activeTab === item.label && <motion.div layoutId="activeTabIndicatorHero27" className={`absolute inset-0 -z-10 rounded-full shadow-sm ${isScrolled ? "bg-clear-blue-soft" : "bg-white"}`} transition={{ type: "spring", stiffness: 400, damping: 30 }} />}
               {item.label}
             </a>
           ))}
         </nav>
 
         <div className="flex items-center gap-4">
-          <a href="#contact" className="hidden h-10 items-center rounded-full bg-white px-6 text-sm font-medium text-neutral-950 transition-all hover:bg-neutral-100 md:flex">Book a consultation</a>
-          <details className="relative hidden text-sm font-medium text-white md:block">
-            <summary className="flex min-h-10 cursor-pointer list-none items-center gap-1.5 rounded-full px-3 transition-colors hover:bg-white/10 [&::-webkit-details-marker]:hidden">
+          <a href="#contact" className={`hidden h-10 items-center rounded-full px-6 text-sm font-medium transition-all md:flex ${isScrolled ? "bg-clear-blue-deep text-white hover:bg-clear-blue-ink" : "bg-white text-neutral-950 hover:bg-neutral-100"}`}>Book a consultation</a>
+          <details className="relative hidden text-sm font-medium md:block">
+            <summary className={`flex min-h-10 cursor-pointer list-none items-center gap-1.5 rounded-full px-3 transition-colors [&::-webkit-details-marker]:hidden ${isScrolled ? "hover:bg-muted" : "hover:bg-white/10"}`}>
               <span>EN</span>
               <HugeiconsIcon icon={ArrowDown01Icon} className="size-4" />
               <span className="sr-only">Choose language</span>
@@ -77,7 +97,7 @@ export default function Hero27({
               </span>
             </div>
           </details>
-          <button type="button" aria-label={isMobileMenuOpen ? "Close navigation" : "Open navigation"} aria-expanded={isMobileMenuOpen} aria-controls="hero-mobile-navigation" onClick={() => setIsMobileMenuOpen(!isMobileMenuOpen)} className="flex size-10 items-center justify-center rounded-full text-white transition-colors hover:bg-white/10 lg:hidden">
+          <button type="button" aria-label={isMobileMenuOpen ? "Close navigation" : "Open navigation"} aria-expanded={isMobileMenuOpen} aria-controls="hero-mobile-navigation" onClick={() => setIsMobileMenuOpen(!isMobileMenuOpen)} className={`flex size-10 items-center justify-center rounded-full transition-colors lg:hidden ${isScrolled ? "text-foreground hover:bg-muted" : "text-white hover:bg-white/10"}`}>
             <HugeiconsIcon icon={isMobileMenuOpen ? Cancel01Icon : Menu01Icon} className="size-6" />
           </button>
         </div>
